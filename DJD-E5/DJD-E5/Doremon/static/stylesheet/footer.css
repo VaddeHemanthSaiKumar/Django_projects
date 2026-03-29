@@ -1,0 +1,12 @@
+ footer{
+            height: 60px;
+            width: 100%;
+            background-color: black;
+            color: white;
+            img{
+                height: 20px;
+            }
+            h1{
+                text-align: center;
+            }
+        }

@@ -1,0 +1,20 @@
+  <form action="" method="POST">
+        {% csrf_token %}
+        <label for="">NAME</label> <input type="text" name="name" value="{{data.name}}" id=""> <br><br>
+        <label for="">Phone</label> <input type="tel" name="mobile" value="{{data.phone}}" id=""> <br><br>
+        <label for="">Email</label> <input type="email" name="mail" value="{{data.email}}" id=""> <br><br>
+        <label for="">DOB</label><input type="date" name="DOB" id="" value="{{data.dob|date:'Y-m-d'}}"><br><br>
+        <label for="">Qualification</label> <input type="text" name="qual" value="{{data.qualification}}" id=""> <br><br>
+        <label for="">Stream</label> <input type="text" name="stream" value="{{data.stream}}" id=""> <br><br>
+        <label for="">Gender</label>
+        <select name="gender" id="">
+            <option value="{{data.gender}}">{{data.gender}}</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        {% if var %}
+        <button type="submit">UPDATE</button>
+        {% else %}
+        <button type="submit">REGISTER</button>
+        {% endif %}
+    </form>

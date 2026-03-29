@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            height: 200px;
+            width: 200px;
+            background-color: skyblue;
+            color: rgb(0, 0, 0);
+            img{
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- {{data}} -->
+     <div>
+        {% for i in data %}
+        <div class="container">
+            {% if i.gender == "male" %}
+            <img src="{% static 'profiles/boy.png' %}" alt="">
+            {% else %}
+            <img src="{% static 'profiles/girl.png' %}" alt="">
+            {% endif %}
+            <p>{{company}}</p>
+            <p>{{i.name}}</p>
+            <p>{{i.role}}</p>
+        </div>
+        <br>
+            {% endfor  %}
+     </div>
+</body>
+</html>

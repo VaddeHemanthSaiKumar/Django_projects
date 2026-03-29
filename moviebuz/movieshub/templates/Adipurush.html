@@ -1,0 +1,55 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+
+
+<video autoplay muted loop class="background_video">
+    <source src="{% static 'videos/Ram-meets-Hanuman.mp4' %}" type="video/mp4">
+</video>
+
+<div class="main-container">
+
+    <h1>Adipurush</h1>
+
+
+    <div class="video-row">
+        <video controls>
+            <source src="{% static 'videos/Raghav-was-attacked.mp4' %}" type="video/mp4">
+        </video>
+
+        <video controls>
+            <source src="{% static 'videos/You-will-not-die-Scene.mp4' %}" type="video/mp4">
+        </video>
+    </div>
+
+
+        <div class="song-section">
+        <h2>Songs</h2>
+
+        <audio controls>
+            <source src="{% static 'songs/Priya Mithunam.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <audio controls>
+            <source src="{% static 'songs/Ram Sita Ram.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <audio controls>
+            <source src="{% static 'songs/Huppa Huiya.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <audio controls>
+            <source src="{% static 'songs/Jai Shriram.mp3' %}" type="audio/mpeg">
+        </audio>
+    </div>
+
+
+    <div class="description">
+        <p>
+            Adipurush (transl. The First Man)[a] is a 2023 Indian mythological action film inspired by the Hindu epic Ramayana.[8] The film is directed and co-written by Om Raut, and produced by T-Series and Retrophiles. Produced in Bollywood,[9] the film was shot simultaneously in Hindi and Telugu. The film features Prabhas, Saif Ali Khan, Kriti Sanon, Sunny Singh, and Devdutta Nage.The film was announced in August 2020, through an official motion poster. Principal photography, which took place primarily in Mumbai, commenced in February 2021 and ended in November 2021. The film's music is composed by Ajay–Atul and Sachet-Parampara. Adipurush is budgeted at ₹500 crore (US$59 million)-₹700 crore (US$83 million) and became one of the most expensive Indian films.[10][3][11]Adipurush was released on 16 June 2023. It was heavily panned by critics and audiences alike, who criticised the film's screenplay, dialogues and visuals.[12][13] It emerged as a box office bomb, though it became the second-highest grossing Telugu film of 2023.
+        </p>
+    </div>
+
+</div>
+
+{% endblock content %}

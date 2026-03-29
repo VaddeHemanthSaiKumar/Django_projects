@@ -1,0 +1,30 @@
+create a project 
+create a app
+config in settings 
+create a database in PG admin
+create a class in models.py with attrubites
+class Employee_details(models.Model):
+    name = models.CharField(max_length=32)
+    phone = models.BigIntegerField()
+    description = models.CharField(max_length=100)
+    doj = models.DateField()
+    email = models.EmailField()
+    # adding fields
+    sal = models.PositiveIntegerField(default=300000)
+
+
+config the extrnal db in settings under DATABASE 
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'Employee',
+        'USER':'postgres',
+        'PASSWORD':'root',
+        ## optional
+        'HOST':'localhost',
+        'PORT':5432,
+    }
+}
+install a module -> pip install psycopg2
+to create a instance -> python manage.py makemigrations
+to reflect it in db -> python manage.py migrate

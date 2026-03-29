@@ -1,0 +1,132 @@
+(penguin)  ---> CMD : - python manage.py shell
+13 objects imported automatically (use -v 2 for details).
+
+Ctrl click to launch VS Code Native REPL
+Python 3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> ################
+>>> # CRUD 
+>>> from home.models import Library
+>>> #
+>>> # CREATE 
+>>> # 2 ways -> 1) object creation 2) object method 
+>>> # 1) object Creation
+>>> a = Library(name = "it ends with us" , author = "neeha",price =
+ 499 , copies = 2000)
+>>> a.save()
+>>> # syntax - > object = ClassName(*Kwrgs)  
+>>> # object.save()
+>>> b = Library(name = "ignite the fire" , author  = "puli",copies = 3000,price = 100) 
+>>> b.save()
+>>> b = Library(name = "mind ur own business" , author  = "bala",co
+pies = 1000,price = 1000) 
+>>> b.save()
+>>> ##############################
+>>> # 2) object method
+>>> # syntax  - >className.objects.create(**kwrgs)
+>>> Library.objects.create(name = 'atomic habbits',author = 'kim',c
+opies = 4 , price 500000)
+  File "<console>", line 1
+    Library.objects.create(name = 'atomic habbits',author = 'kim',copies = 4 , price 500000)
+                                                                   
+            ^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+>>> Library.objects.create(name = 'atomic habbits',author = 'kim',copies = 4 , price =  500000)
+<Library: Library object (4)>
+>>> # querydict
+>>> Library.objects.create(name = 'The Loin King',author = 'sathish',copies = 10 , price =  399)   
+<Library: Library object (5)>
+
+>>> Library.objects.create(name = 'Jungle Book',author = 'rishmitha',copies = 25 , price = 199) 
+<Library: Library object (6)>
+>>> ####################################
+>>> # R -> Read
+>>> # 1) read all the data 2) read single data 3) filter()
+>>> # 1) all()
+>>> # syntax - > ClassName.objects.all()
+>>> data = Library.objects.all()
+>>> data
+<QuerySet [<Library: Library object (1)>, <Library: Library object (2)>, <Library: Library object (3)>, <Library: Library object (4)>, <Library: Library object (5)>, <Library: Library object (6)>]>    
+>>> # key is the classname , values are the object address
+>>> #############################
+>>> # 2) read single data
+>>> # syntax -> var = ClassName.objects.get(arg)
+>>> Library.objects.get()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\User\OneDrive\Desktop\DJD-E5\penguin\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method      
+    return getattr(self.get_queryset(), name)(*args, **kwargs)     
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^     
+ObjectsReturned(
+    ...<5 lines>...
+    )
+home.models.Library.MultipleObjectsReturned: get() returned more than one Library -- it returned 6!
+>>> # arg must be the unique
+>>> data = Library.objects.get(id = 3)
+>>> data
+<Library: Library object (3)>
+>>> data.name
+'mind ur own business'
+>>> data.price
+1000
+>>> data.author
+'bala'
+>>> data.copies
+1000
+>>> Library.objects.create(name = 'Jungle Book',author = 'rishmitha
+',copies = 1000 , price = 1990)
+<Library: Library object (7)>
+>>> data = Library.objects.get(author = "rishmitha")               
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\User\OneDrive\Desktop\DJD-E5\penguin\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method      
+    return getattr(self.get_queryset(), name)(*args, **kwargs)     
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^     
+  File "C:\Users\User\OneDrive\Desktop\DJD-E5\penguin\Lib\site-packages\django\db\models\query.py", line 642, in get
+    raise self.model.MultipleObjectsReturned(
+    ...<5 lines>...
+    )
+home.models.Library.MultipleObjectsReturned: get() returned more than one Library -- it returned 2!
+>>> data = Library.objects.get(author = "kim")      
+>>> data.name
+'atomic habbits'
+>>> #################################
+>>> # filter()
+>>> # syntax -> var = CLassName.objects.filter()
+>>> data = Library.objects.filter()
+>>> data
+<QuerySet [<Library: Library object (1)>, <Library: Library object (2)>, <Library: Library object (3)>, <Library: Library object (4)>, <Library: Library object (5)>, <Library: Library object (6)>, <Library: Library object (7)>]>
+>>> data = Library.objects.filter(author = "rishmitha")
+>>> data
+<QuerySet [<Library: Library object (6)>, <Library: Library object (7)>]>
+>>> ################################
+>>> # Update
+>>> # 1) get the single 
+>>> # 2) modify
+>>> data = Library.objects.get(id = 6)                             
+>>> data.name = "harry potter"
+>>> data.name
+'harry potter'
+>>> data.save()
+>>> data.price = 2000
+>>> data.copies = 100
+>>> data.save()
+>>> ################################
+>>> # 2) use assiginment opertor 
+>>> # 3) save the obj or var
+>>> #################################
+>>> # Delete
+>>> # 1) delete a single record     
+>>> # 2) delete all the recored
+>>> ##############################
+>>> # ) delete single record 
+>>> Library.objects.get(id = 1).delete()
+(1, {'home.Library': 1})
+>>> Library.objects.get(id = 5).delete()
+(1, {'home.Library': 1})
+>>> ##############################
+>>> # delete all()
+>>> Library.objects.all().delete()
+(5, {'home.Library': 5})
+>>> ################################

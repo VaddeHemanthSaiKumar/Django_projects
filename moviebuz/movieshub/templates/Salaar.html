@@ -1,0 +1,55 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+
+
+<video autoplay muted loop class="background_video">
+    <source src="{% static 'videos/Salaar_Interval_Scene.mp4' %}" type="video/mp4">
+</video>
+
+<div class="main-container">
+
+    <h1>Salaar Movie</h1>
+
+    
+    <div class="video-row">
+        <video controls>
+            <source src="{% static 'videos/Salaar_reunion.mp4' %}" type="video/mp4">
+        </video>
+
+        <video controls>
+            <source src="{% static 'videos/Salaar_First_Scene.mp4' %}" type="video/mp4">
+        </video>
+    </div>
+
+
+        <div class="song-section">
+        <h2>Songs</h2>
+
+        <audio controls>
+            <source src="{% static 'songs/Sooreede.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <audio controls>
+            <source src="{% static 'songs/Sound of Salaar.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <audio controls>
+            <source src="{% static 'songs/Vinaraa.mp3' %}" type="audio/mpeg">
+        </audio>
+
+        <audio controls>
+            <source src="{% static 'songs/Prathi Kadalo.mp3' %}" type="audio/mpeg">
+        </audio>
+    </div>
+
+
+    <div class="description">
+        <p>
+                Salaar: Part 1 – Ceasefire is a 2023 Indian Telugu-language epic action thriller film directed by Prashanth Neel and produced by Vijay Kiragandur under Hombale Films. The film stars Prabhas and Prithviraj Sukumaran in the lead roles alongside Shruti Haasan, Jagapathi Babu, Bobby Simha, Sriya Reddy, Ramachandra Raju, John Vijay, Easwari Rao, Tinnu Anand, Devaraj, Brahmaji and Mime Gopi. In the fictional dystopian city-state of Khansaar, where monarchy still exists, the film follows the friendship between Deva (Prabhas), the exiled prince of Khansaar, and Varadha (Prithviraj Sukumaran), the current prince of Khansaar. When a coup d'état is planned by his father's ministers and his relatives, Varadha enlists Deva's help to become Khansaar's undisputed ruler.The film's initial storyline was pitched from Neel's debut film Ugramm (2014) and is the maiden part of a two-part film.[4] It was officially announced in December 2020 under the title Salaar, however, in July 2023, its first installment was titled as Salaar: Part 1 – Ceasefire. Principal photography commenced in January 2021, and occurred sporadically in several legs over nearly three years, before wrapping in late 2023. Filming locations included Telangana, Italy and Budapest. Production difficulties, ranging from the pandemic, reshoots and VFX delays, postponed Salaar's release date several times. The music is composed by Ravi Basrur, cinematography handled by Bhuvan Gowda and editing by Ujwal Kulkarni.Part 1 – Ceasefire was theatrically released on 22 December 2023, coinciding with Christmas. The film received positive reviews from critics. It was a commercial success, earning ₹614 crore on a ₹270 crore budget making it the highest-grossing Telugu film of 2023, third highest-grossing Telugu film of all time, and the nineteenth highest-grossing Indian film of all time at the end of its theatrical run.[a] A sequel is in development.
+        </p>
+    </div>
+
+</div>
+
+{% endblock content %}

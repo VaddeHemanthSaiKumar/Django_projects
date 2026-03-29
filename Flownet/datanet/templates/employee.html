@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 40px;
+    background-color: black;
+}
+
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 380px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.flip-card-front {
+    background-color: skyblue;
+}
+
+.flip-card-back {
+    background-color: #222;
+    color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.profile-img {
+    width: 50%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+/* Male Card Colors */
+.male-card .flip-card-front {
+    background-color: #4da6ff;  /* blue */
+}
+
+.male-card .flip-card-back {
+    background-color: #003366;  /* dark blue */
+    color: white;
+}
+
+/* Female Card Colors */
+.female-card .flip-card-front {
+    background-color: #ff99cc;  /* pink */
+}
+
+.female-card .flip-card-back {
+    background-color: #cc0066;  /* dark pink */
+    color: white;
+}
+    </style>
+</head>
+<body>
+<center>
+<div class="container">
+    {% for i in data %}
+    <div class="flip-card {% if i.gender|lower == 'female' %}female-card{% else %}male-card{% endif %}">
+        <div class="flip-card-inner">
+
+            <!-- FRONT -->
+            <div class="flip-card-front">
+
+                {% if i.gender|lower == "female" %}
+                    <img src="{% static 'images/girl.jpg' %}" class="profile-img">
+                {% else %}
+                    <img src="{% static 'images/boy.jpg' %}" class="profile-img">
+                {% endif %}
+
+                <h3>{{ i.name }}</h3>
+                <p>ID: {{ i.id }}</p>
+                <p>DOB: {{ i.dob }}</p>
+                <p>Address: {{ i.address }}</p>
+                <p>Role: {{ i.role }}</p>
+            </div>
+
+            <!-- BACK -->
+            <div class="flip-card-back">
+                <h2>Salary</h2>
+                <p>₹ {{ i.sal }}</p>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</center>
+</body>
+</html>

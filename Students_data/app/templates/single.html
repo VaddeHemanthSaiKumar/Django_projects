@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Name: {{ data.name }}</p>
+    <p>Phone: {{ data.phone }}</p>
+    <p>Email: {{ data.email }}</p>
+    <p>DOB: {{ data.dob }}</p>
+    <p>Qualification: {{ data.qualification }}</p>
+    <p>Stream: {{ data.stream }}</p>
+    <p>Gender: {{ data.gender }}</p>
+    <button><a href="{% url 'update' data.id %}">Update</a></button>
+    <button><a href="{% url 'delete' data.id %}">Delete</a></button>
+</body>
+</html>
